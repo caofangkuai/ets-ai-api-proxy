@@ -49,17 +49,15 @@ GPT_USE_PROXY=auto python3 openai_proxy.py
 
 | `model` | 上游路由 |
 | --- | --- |
-| `deepseek` / `deepseek-chat` / `deepseek-reasoner` / `deepseek-v3` | 默认无 prompt label 的 `gpt_session` |
-| `chatgpt` / `gpt` / `gpt-3.5-turbo` / `gpt-4` / `gpt-4o` / `gpt-4o-mini` / `openai` | `ETS60_COM_COMPOSITION_COMMENT` |
+| `deepseek` | 默认无 prompt label 的 `gpt_session` |
+| `chatgpt` | `ETS60_COM_COMPOSITION_COMMENT` |
 
-未识别的 `model` 会回退到 `deepseek`。
+只支持这两个模型名，其他值会返回 `400 unsupported model`。
 
 ## 环境变量
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GPT_APP_ID` | `ksyyyxx-etszx` | 鉴权 appId |
-| `GPT_APP_KEY` | `KN1d8PVpUI78NJ60` | 鉴权 appKey |
 | `GPT_UID` | `openai-proxy` | 鉴权 uid |
 | `GPT_DF` | `ets_android` | 设备标识 |
 | `GPT_VERSION` | `5.0.0` | 版本号 |
@@ -140,7 +138,6 @@ print(resp.choices[0].message.content)
 - `chatgpt` 映射的 `ETS60_COM_COMPOSITION_COMMENT` 本质是作文点评模板，不是通用 ChatGPT 入口。遇到非作文任务可能拒答，也可能在回复里暴露 `{{.stem}}` / `{{.studentWork}}` 模板变量。
 - `temperature`、`max_tokens`、`top_p` 等参数上游不支持，会被忽略。
 - `usage` 中的 token 数是按字符数估算的，不是真实计费值。
-- 脚本内置了 APK 中的 `appId` / `appKey`，私有仓库可直接使用；如需更换，通过环境变量覆盖。
 - 鉴权 token 只在内存中缓存，不会写入磁盘。
 - 如果请求一直超时，先确认 8099 是否可直连；不能直连时设置 `GPT_USE_PROXY=1` 并配置代理。
 

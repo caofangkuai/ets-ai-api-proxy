@@ -58,17 +58,7 @@ DISABLE_CONTEXT = os.getenv("GPT_DISABLE_CONTEXT", "0") == "1"
 
 _MODEL_ALIASES = {
     "deepseek": DEEPSEEK_LABEL,
-    "deepseek-chat": DEEPSEEK_LABEL,
-    "deepseek-reasoner": DEEPSEEK_LABEL,
-    "deepseek-v3": DEEPSEEK_LABEL,
     "chatgpt": CHATGPT_LABEL,
-    "gpt": CHATGPT_LABEL,
-    "gpt-3.5-turbo": CHATGPT_LABEL,
-    "gpt-4": CHATGPT_LABEL,
-    "gpt-4o": CHATGPT_LABEL,
-    "gpt-4o-mini": CHATGPT_LABEL,
-    "openai": CHATGPT_LABEL,
-    CHATGPT_LABEL.lower(): CHATGPT_LABEL,
 }
 
 # ---------------------------------------------------------------------------
@@ -495,9 +485,8 @@ def resolve_model(name):
     raw = (name or "deepseek").strip()
     label = _MODEL_ALIASES.get(raw.lower())
     if label is None:
-        # Unknown names fall back to DeepSeek instead of failing.
-        label = DEEPSEEK_LABEL
-    return label, raw
+        raise ValueError("unsupported model %r; use 'deepseek' or 'chatgpt'" % raw)
+    return label, raw.lower()
 
 
 # ---------------------------------------------------------------------------
